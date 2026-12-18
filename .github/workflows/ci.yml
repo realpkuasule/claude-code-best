@@ -2,9 +2,19 @@ name: CI
 
 on:
   push:
+    paths-ignore:
+      - 'README.md'
+      - 'docs/**/*.md'
     branches: [main, feature/*]
   pull_request:
+    paths-ignore:
+      - 'README.md'
+      - 'docs/**/*.md'
     branches: [main]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   ci:
